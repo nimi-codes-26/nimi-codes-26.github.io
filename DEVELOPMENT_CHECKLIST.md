@@ -222,7 +222,9 @@ and external project links are intentionally not required.
   console errors, or failed requests.
 - [x] Re-run lint, TypeScript check, production build, and diff whitespace
   checks successfully.
-- [ ] Publish these refinements and verify the new GitHub Pages deployment.
+- [x] Publish commit `da0394b` through
+  [GitHub Pages Actions run 51960838020](https://github.com/nimi-codes-26/nimi-codes-26.github.io/actions/runs/51960838020);
+  verify the public site, resume PDF, and portrait return HTTP 200.
 
 ## Resume reconciliation notes
 

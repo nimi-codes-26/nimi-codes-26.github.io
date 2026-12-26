@@ -6,16 +6,18 @@ The resume is the source of truth for professional facts.
 
 ## Delivery status
 
-The baseline portfolio was deployed successfully to GitHub Pages at commit
-`432fd03`; the prior version and resume/portrait endpoints were verified live.
-The latest visual refinements are implemented and locally validated, but are
-not yet published. They implement the latest owner decisions: a
+The latest visual refinements are deployed to GitHub Pages from commit
+`da0394b`. The official Pages Actions run
+`51960838020` succeeded, and the public site, resume PDF, and portrait returned
+HTTP 200 in browser checks. The deployed page confirms the “Developer” chip,
+the owner-confirmed design link, and the absence of visible project-art
+disclaimers. These refinements implement the latest owner decisions: a
 neon-dark-navy viewport frame, richer cosmic styling, more refined timeline
 motion, a confirmed design-portfolio destination, clearer hero spacing and
 chip copy, no visible project-art disclaimers, and a polished contact section.
-Lint, type checking, production build, and focused browser checks pass. The
-latest changes will be reported as live only after a successful workflow and
-public-site verification.
+Lint, TypeScript checking, production build, and focused desktop/mobile browser
+checks pass. The existing cross-browser, screen-reader, and real-device motion
+profiling follow-up remains outstanding.
 
 ## Completed milestones
 
