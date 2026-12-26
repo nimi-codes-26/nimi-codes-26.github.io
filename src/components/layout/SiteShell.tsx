@@ -205,6 +205,7 @@ function SiteShell({ children, footer }: SiteShellProps) {
 	return (
 		<MotionConfig reducedMotion="user">
 			<div className="site-shell">
+				<div className="screen-boundary" aria-hidden="true" />
 				<CosmicCanvas />
 				<CustomCursor />
 				<motion.div

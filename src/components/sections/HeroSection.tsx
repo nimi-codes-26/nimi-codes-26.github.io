@@ -4,7 +4,7 @@ import {
   ArrowRight,
   ArrowUpRight,
   BrainCircuit,
-  Braces,
+  Code2,
   Download,
   Palette,
 } from 'lucide-react'
@@ -12,7 +12,7 @@ import { portraitPath, resumePath } from '../../data/portfolio'
 
 const heroTechItems = [
   { label: 'Applied AI/ML', Icon: BrainCircuit },
-  { label: 'FastAPI', Icon: Braces },
+  { label: 'Developer', Icon: Code2 },
   { label: 'UI/UX Design', Icon: Palette },
 ] as const
 
@@ -165,7 +165,6 @@ function HeroSection() {
               </motion.span>
             ))}
           </div>
-          <span className="orbit-label" aria-hidden="true">A mind for systems and form</span>
           <figure className="portrait-frame">
             <img
               alt="Portrait of Nimisha Sonare"

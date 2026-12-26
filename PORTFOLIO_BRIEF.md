@@ -539,9 +539,9 @@ Include a prominent link:
 
 EXPLORE MY DESIGN PORTFOLIO
 
-Use this placeholder until I provide the actual design portfolio URL:
+Link to the owner-confirmed design portfolio:
 
-[DESIGN PORTFOLIO LINK]
+https://nimishas-design-portfolio.vercel.app/
 
 Create an editorial gallery layout with large visual areas.
 
@@ -814,10 +814,9 @@ general skills and must not be presented as general resume-confirmed skills.
 
 The brief lists the Deloitte Technology Job Simulation as June 2026; the resume
 dates it January 2026. Use January 2026. The other certification entries named
-in the brief match the resume's listed month and year. Although a design
-portfolio URL appeared earlier in the conversation, the owner's latest
-decision is to keep it as a visible placeholder until the actual URL is
-confirmed. Do not use the earlier URL.
+in the brief match the resume's listed month and year. At the time of this
+reconciliation the design portfolio URL was still awaiting confirmation; the
+owner later confirmed the actual URL in the latest visual-refinement request.
 
 The supplied portrait is saved as `public/assets/profile.jpg` in its original
 JPEG format. The resume is saved as `public/assets/Nimisha-Sonare-Resume.pdf`.
@@ -837,9 +836,10 @@ release blockers:
 - Present verified certifications as a refined typography-based list or
   timeline. Do not request or display certificate images, PDFs, previews, or
   verification links.
-- Retain the dedicated design portfolio section, but show a clearly labelled
-  placeholder until the owner confirms the actual external URL. Do not link to
-  the earlier URL or invent design projects, gallery content, or images.
+- Retain the dedicated design portfolio section. The owner later confirmed
+  `https://nimishas-design-portfolio.vercel.app/`; use it as the actual
+  external portfolio link. Do not invent design projects, gallery content,
+  or images.
 - The supplied resume and actual professional photograph are the required
   personal assets. No additional project, design, or certificate assets are
   required to complete the website.
@@ -923,3 +923,23 @@ The owner requested that the About section display “5+” above “Technical
 projects” and “Listed Below” above “Leadership and professional roles.” Treat
 “5+” as owner-provided summary copy; the five named case studies above remain
 the resume-verified projects currently presented on the site.
+
+## Latest owner decision addendum: visual refinement
+
+This newest direction supersedes earlier project-link, asset, placeholder, and
+on-page project disclaimer wording:
+
+- Link the design section to
+  `https://nimishas-design-portfolio.vercel.app/`.
+- Keep the project artwork original and abstract, but remove visible captions
+  such as “Resume based visual” or “Not a product screenshot,” and remove
+  copy explaining omitted demo links. Do not create or imply fabricated
+  application screenshots.
+- Add a restrained neon-dark-navy frame around the viewport and deepen the
+  cosmic atmosphere; refine the animated experience timeline without reducing
+  accessibility or reduced-motion support.
+- Add a small visible gap between “Exploring” and the rotating focus phrase,
+  label the portrait chip “Developer” instead of “FastAPI,” and remove “A mind
+  for systems and form.”
+- Make the contact section more refined, reduce the oversized “LET'S
+  CONNECT.” heading, and show recognizable GitHub, LinkedIn, and email icons.

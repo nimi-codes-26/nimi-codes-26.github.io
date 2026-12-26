@@ -1,6 +1,6 @@
 export const resumePath = '/assets/Nimisha-Sonare-Resume.pdf'
 export const portraitPath = '/assets/profile.jpg'
-export const designPortfolioPlaceholder = '[Design portfolio URL to be provided]'
+export const designPortfolioUrl = 'https://nimishas-design-portfolio.vercel.app/'
 export const professionalEmail = 'nimishasonare@gmail.com'
 
 export const socialLinks = [

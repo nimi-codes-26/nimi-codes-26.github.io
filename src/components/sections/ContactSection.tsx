@@ -1,4 +1,5 @@
 import { ArrowUpRight, Mail } from 'lucide-react'
+import { FaGithub, FaLinkedin } from 'react-icons/fa6'
 import {
 	professionalEmail,
 	resumePath,
@@ -31,12 +32,15 @@ function ContactSection() {
 							discuss? I&apos;d be glad to connect.
 						</p>
 						<a className="contact-email" href={`mailto:${professionalEmail}`}>
+							<Mail aria-hidden="true" size={17} />
 							{professionalEmail} <ArrowUpRight size={17} aria-hidden="true" />
 						</a>
 						<nav className="contact-socials" aria-label="Social links">
 							{socialLinks
 								.filter((link) => link.label !== 'Portfolio')
 								.map((link) => {
+									const Icon = link.label === 'GitHub' ? FaGithub : FaLinkedin
+
 									return (
 										<a
 											className="social-link"
@@ -49,7 +53,8 @@ function ContactSection() {
 												link.href.startsWith('http') ? '_blank' : undefined
 											}
 										>
-											{link.label}{' '}
+											<Icon aria-hidden="true" size={15} />
+											{link.label}
 											<ArrowUpRight size={13} aria-hidden="true" />
 										</a>
 									)

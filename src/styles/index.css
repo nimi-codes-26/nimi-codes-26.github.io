@@ -22,6 +22,9 @@
   --accent-ink: #17131f;
   --accent-wash: rgba(161, 125, 255, 0.12);
   --aqua: #9de2e8;
+  --frame-neon: #9c8cff;
+  --frame-glow: rgba(84, 112, 255, 0.2);
+  --frame-opacity: 0.82;
   --header-bg: rgba(8, 9, 13, 0.78);
   --shadow: 0 30px 100px rgba(0, 0, 0, 0.38);
   background: var(--bg);
@@ -44,6 +47,9 @@
   --accent-ink: #ffffff;
   --accent-wash: rgba(111, 77, 184, 0.1);
   --aqua: #277c88;
+  --frame-neon: #6847b5;
+  --frame-glow: rgba(104, 71, 181, 0.1);
+  --frame-opacity: 0.42;
   --header-bg: rgba(243, 241, 236, 0.82);
   --shadow: 0 30px 90px rgba(44, 38, 62, 0.12);
 }
@@ -116,8 +122,9 @@ textarea:focus-visible {
   min-height: 100vh;
   overflow: clip;
   background:
-    radial-gradient(ellipse at 12% 8%, rgba(81, 67, 130, 0.1), transparent 33rem),
-    radial-gradient(ellipse at 88% 43%, rgba(40, 97, 112, 0.055), transparent 35rem),
+    radial-gradient(ellipse at 50% 18%, rgba(37, 49, 105, 0.15), transparent 48rem),
+    radial-gradient(ellipse at 12% 8%, rgba(81, 67, 130, 0.12), transparent 33rem),
+    radial-gradient(ellipse at 88% 43%, rgba(40, 97, 112, 0.075), transparent 35rem),
     var(--bg);
   color: var(--ink);
   transition: background-color 380ms ease, color 380ms ease;
@@ -125,9 +132,38 @@ textarea:focus-visible {
 
 :root[data-theme="light"] .site-shell {
   background:
+    radial-gradient(ellipse at 50% 18%, rgba(121, 100, 174, 0.055), transparent 48rem),
     radial-gradient(ellipse at 12% 8%, rgba(121, 100, 174, 0.08), transparent 34rem),
     radial-gradient(ellipse at 88% 48%, rgba(75, 144, 153, 0.055), transparent 34rem),
     var(--bg);
+}
+
+.screen-boundary {
+  position: fixed;
+  z-index: 80;
+  inset: clamp(5px, 0.65vw, 10px);
+  border: 1px solid color-mix(in srgb, var(--frame-neon) 76%, var(--aqua));
+  border-radius: clamp(10px, 1.1vw, 18px);
+  box-shadow:
+    0 0 18px var(--frame-glow),
+    inset 0 0 18px color-mix(in srgb, var(--frame-glow) 55%, transparent);
+  pointer-events: none;
+  animation: screen-boundary-breathe 8s ease-in-out infinite alternate;
+}
+
+@keyframes screen-boundary-breathe {
+  from {
+    opacity: 0.64;
+  }
+
+  to {
+    opacity: var(--frame-opacity);
+  }
+}
+
+:root[data-theme="light"] .screen-boundary {
+  animation: none;
+  opacity: var(--frame-opacity);
 }
 
 .cosmic-canvas-layer {
@@ -524,6 +560,10 @@ textarea:focus-visible {
   display: inline-block;
 }
 
+.hero-role-word:not(:last-child) {
+  margin-right: 0.24em;
+}
+
 .hero-description {
   max-width: 550px;
   margin: 0.9rem 0 0;
@@ -536,7 +576,7 @@ textarea:focus-visible {
   display: flex;
   min-height: 1.5rem;
   align-items: center;
-  gap: 0.7rem;
+  gap: 0.95rem;
   margin: 0.85rem 0 0;
 }
 
@@ -819,17 +859,6 @@ textarea:focus-visible {
 .portrait-caption span:last-child {
   font-family: Georgia, serif;
   font-size: 1rem;
-}
-
-.orbit-label {
-  position: absolute;
-  top: 16%;
-  right: 0;
-  color: var(--muted);
-  font-size: 0.62rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  writing-mode: vertical-rl;
 }
 
 .hero-scroll {
@@ -1138,7 +1167,9 @@ textarea:focus-visible {
   width: 2px;
   transform: scaleY(1);
   transform-origin: top;
-  background: linear-gradient(var(--accent), var(--aqua));
+  border-radius: 999px;
+  background: linear-gradient(var(--accent-bright), var(--accent), var(--aqua));
+  box-shadow: 0 0 14px color-mix(in srgb, var(--accent) 48%, transparent);
   pointer-events: none;
 }
 
@@ -1178,9 +1209,35 @@ textarea:focus-visible {
   box-shadow: 0 0 0 1px var(--accent), 0 0 18px color-mix(in srgb, var(--accent) 45%, transparent);
 }
 
+.timeline-node::after {
+  position: absolute;
+  inset: -5px;
+  border: 1px solid color-mix(in srgb, var(--accent) 48%, transparent);
+  border-radius: 50%;
+  content: "";
+  animation: timeline-node-pulse 4.8s ease-in-out infinite;
+}
+
 .timeline-item:nth-child(even) .timeline-node {
   right: auto;
   left: -5px;
+}
+
+.timeline-item:nth-child(even) .timeline-node::after {
+  animation-delay: -2.4s;
+}
+
+@keyframes timeline-node-pulse {
+  0%,
+  100% {
+    opacity: 0.16;
+    transform: scale(0.88);
+  }
+
+  50% {
+    opacity: 0.62;
+    transform: scale(1.55);
+  }
 }
 
 .timeline-content {
@@ -1189,12 +1246,17 @@ textarea:focus-visible {
   padding: 1.35rem 1.5rem 1.5rem;
   border: 1px solid var(--line);
   background: color-mix(in srgb, var(--surface) 66%, transparent);
-  transition: transform 250ms ease, border-color 250ms ease, background-color 350ms ease;
+  transition:
+    transform 250ms ease,
+    border-color 250ms ease,
+    background-color 350ms ease,
+    box-shadow 350ms ease;
 }
 
 .timeline-content:hover {
   transform: translateY(-4px);
   border-color: color-mix(in srgb, var(--accent) 48%, var(--line));
+  box-shadow: 0 16px 42px color-mix(in srgb, var(--frame-glow) 70%, transparent);
 }
 
 .timeline-period {
@@ -1432,23 +1494,6 @@ textarea:focus-visible {
   border-color: color-mix(in srgb, var(--project-accent) 38%, transparent);
 }
 
-.project-artwork-label {
-  position: absolute;
-  top: 1.25rem;
-  left: 1.35rem;
-  z-index: 2;
-  color: var(--muted);
-  font-size: 0.57rem;
-  letter-spacing: 0.13em;
-  line-height: 1.6;
-  text-transform: uppercase;
-}
-
-.project-artwork-label span {
-  display: block;
-  color: var(--project-accent);
-}
-
 .project-visual-core {
   position: relative;
   z-index: 1;
@@ -1617,13 +1662,6 @@ textarea:focus-visible {
   color: var(--muted);
   font-size: 0.84rem;
   line-height: 1.8;
-}
-
-.project-no-link {
-  margin: 1.1rem 0 0;
-  color: var(--muted);
-  font-size: 0.68rem;
-  line-height: 1.6;
 }
 
 .project-pagination {
@@ -1904,32 +1942,79 @@ textarea:focus-visible {
   max-width: 320px;
 }
 
-.design-link-placeholder {
+.design-portfolio-link {
+  display: flex;
+  min-width: min(100%, 300px);
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.2rem;
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--line));
+  border-radius: 12px;
+  padding: 1.15rem 1.25rem;
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--accent) 9%, transparent), transparent 68%),
+    var(--surface);
+  box-shadow: 0 12px 38px color-mix(in srgb, var(--frame-glow) 42%, transparent);
+  transition: transform 240ms ease, border-color 240ms ease, box-shadow 240ms ease;
+}
+
+.design-portfolio-link:hover {
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--accent) 72%, var(--line));
+  box-shadow: 0 18px 46px color-mix(in srgb, var(--frame-glow) 72%, transparent);
+}
+
+.design-portfolio-link > span {
   display: grid;
-  gap: 0.8rem;
-  border-left: 2px solid var(--accent);
-  padding: 1rem 1.2rem;
-  background: var(--surface);
+  gap: 0.45rem;
 }
 
-.design-link-placeholder code {
-  color: var(--ink-soft);
-  font-size: 0.72rem;
-  line-height: 1.6;
-  overflow-wrap: anywhere;
+.design-portfolio-link strong {
+  color: var(--ink);
+  font-size: 0.88rem;
+  font-weight: 560;
 }
 
-.asset-note {
-  margin: 0 0 1.2rem;
-  color: var(--muted);
-  font-size: 0.72rem;
-  line-height: 1.7;
+.design-portfolio-link > svg {
+  color: var(--accent);
+  transition: transform 240ms ease;
+}
+
+.design-portfolio-link:hover > svg {
+  transform: translate(2px, -2px);
 }
 
 .contact-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   background:
     radial-gradient(ellipse at 82% 48%, rgba(134, 111, 190, 0.11), transparent 34rem),
     var(--bg-soft);
+}
+
+.contact-section::before {
+  position: absolute;
+  top: 4%;
+  right: -15%;
+  width: min(62vw, 780px);
+  aspect-ratio: 1;
+  border: 1px solid color-mix(in srgb, var(--accent) 20%, transparent);
+  border-radius: 50%;
+  box-shadow:
+    0 0 85px color-mix(in srgb, var(--frame-glow) 70%, transparent),
+    inset 0 0 65px color-mix(in srgb, var(--frame-glow) 45%, transparent);
+  content: "";
+  pointer-events: none;
+}
+
+.contact-section > .page-container {
+  position: relative;
+  z-index: 1;
+}
+
+.contact-section .section-title {
+  font-size: clamp(2.15rem, 4.8vw, 4.25rem);
 }
 
 .contact-grid {
@@ -1942,7 +2027,7 @@ textarea:focus-visible {
 .contact-title {
   margin: 0;
   color: var(--ink);
-  font-size: clamp(3.2rem, 9vw, 8rem);
+  font-size: clamp(3rem, 6.5vw, 6.2rem);
   font-weight: 550;
   letter-spacing: -0.095em;
   line-height: 0.85;
@@ -1975,13 +2060,35 @@ textarea:focus-visible {
 }
 
 .contact-email-panel {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   display: grid;
   min-height: 320px;
   align-content: start;
   gap: 1rem;
-  border: 1px solid var(--line);
+  border: 1px solid color-mix(in srgb, var(--accent) 25%, var(--line));
+  border-radius: 14px;
   padding: clamp(1.2rem, 3vw, 2rem);
-  background: var(--surface);
+  background:
+    linear-gradient(140deg, color-mix(in srgb, var(--accent) 8%, transparent), transparent 60%),
+    var(--surface);
+  box-shadow: 0 24px 72px color-mix(in srgb, var(--frame-glow) 38%, transparent);
+}
+
+.contact-email-panel::before {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent), var(--aqua), transparent);
+  content: "";
+}
+
+.contact-email-panel > * {
+  position: relative;
+  z-index: 1;
 }
 
 .contact-email-panel-title {
@@ -2006,21 +2113,34 @@ textarea:focus-visible {
 .contact-socials {
   display: flex;
   flex-wrap: wrap;
-  gap: 1.1rem 1.4rem;
-  margin-top: 2rem;
+  gap: 0.65rem;
+  margin-top: 1.6rem;
 }
 
 .social-link {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
-  color: var(--muted);
-  font-size: 0.73rem;
-  transition: color 180ms ease;
+  gap: 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.62rem 0.82rem;
+  background: color-mix(in srgb, var(--surface) 58%, transparent);
+  color: var(--ink-soft);
+  font-size: 0.7rem;
+  transition:
+    transform 200ms ease,
+    color 200ms ease,
+    border-color 200ms ease,
+    background-color 200ms ease,
+    box-shadow 200ms ease;
 }
 
 .social-link:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--accent) 52%, var(--line));
+  background: var(--accent-wash);
   color: var(--accent);
+  box-shadow: 0 8px 22px color-mix(in srgb, var(--frame-glow) 48%, transparent);
 }
 
 .site-footer {
@@ -2325,7 +2445,7 @@ textarea:focus-visible {
   }
 
   .hero-focus {
-    gap: 0.55rem;
+    gap: 0.8rem;
   }
 
   .hero-typewriter {
@@ -2372,11 +2492,6 @@ textarea:focus-visible {
     right: 1%;
     bottom: 9%;
     padding: 0.65rem 0.75rem;
-  }
-
-  .orbit-label {
-    top: 7%;
-    right: 5%;
   }
 
   .hero-scroll {
@@ -2635,7 +2750,7 @@ textarea:focus-visible {
   }
 
   .contact-title {
-    font-size: clamp(3.5rem, 17vw, 6rem);
+    font-size: clamp(2.7rem, 12vw, 4.2rem);
   }
 
   .contact-email-panel {
@@ -2668,6 +2783,11 @@ textarea:focus-visible {
   .custom-cursor,
   .custom-cursor-trail {
     display: none;
+  }
+
+  .screen-boundary {
+    animation: none;
+    opacity: var(--frame-opacity);
   }
 
   .ticker-track {

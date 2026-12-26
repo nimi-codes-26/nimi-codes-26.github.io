@@ -17,14 +17,12 @@ and external project links are intentionally not required.
   to prevent layout shift.
 - [x] Use the resume for education, roles, dates, projects, skills,
   achievements, and certifications.
-- [x] Keep the design portfolio URL as a clearly labelled placeholder until
-  the actual URL is confirmed; do not use the earlier URL.
+- [x] Use the owner-confirmed design portfolio URL:
+  `https://nimishas-design-portfolio.vercel.app/`.
 - [x] Treat additional project, design-gallery, and certificate assets as
   intentionally unnecessary.
 - [x] Omit project repository/demo links, certificate previews, and hosted
   contact-form submission by owner decision.
-- [ ] Optionally replace the design URL placeholder when the actual URL is
-  confirmed; this is not a completion blocker.
 
 ## Visual direction and themes
 
@@ -41,6 +39,8 @@ and external project links are intentionally not required.
   1920px, including widths adjacent to responsive breakpoints.
 - [x] Keep the visual system readable without excessive neon, glass effects,
   or generated/stock imagery.
+- [x] Add a restrained neon-dark-navy viewport frame and deepen the cosmic
+  color while preserving readable content and responsive layout.
 - [x] Verify light-theme small-text contrast: muted copy is at least 4.64:1,
   primary-button text is 6.65:1, and project accent labels are at least 6.02:1.
 
@@ -88,6 +88,8 @@ and external project links are intentionally not required.
   entrance and screen-reader-friendly text.
 - [x] Add the accessible, reduced-motion-aware focus typewriter and floating
   technology chips without hiding the full professional description.
+- [x] Leave a clear visual gap after “Exploring,” use “Developer” on the
+  portrait chip, and remove the extra portrait tagline.
 
 ## Skills ticker and about
 
@@ -120,11 +122,10 @@ and external project links are intentionally not required.
 - [x] Preserve the technical descriptions and stack details from the resume.
 - [x] Provide project carousel controls, accessible labels, transitions, and
   expandable technical descriptions.
-- [x] Label the generated-in-code project visuals as abstract diagrams, not
-  product screenshots.
+- [x] Keep project artwork original and abstract; remove visible disclaimer
+  captions without presenting fabricated screenshots as real products.
 - [x] Omit individual repository/demo links and buttons by owner decision.
-- [x] Use only original CSS-based abstract project compositions; do not present
-  them as real screenshots or application previews.
+- [x] Use only original CSS-based project compositions.
 - [x] Organize resume-confirmed technical skills into interactive categories.
 - [x] Avoid arbitrary proficiency percentages.
 
@@ -136,16 +137,17 @@ and external project links are intentionally not required.
   and dates.
 - [x] Present certifications in an elegant typography-based list with no
   preview buttons or verification links.
-- [x] Keep the design-focused section and show a non-clickable placeholder
-  for the external portfolio URL.
+- [x] Link the design-focused section to the owner-confirmed portfolio URL.
 - [x] Avoid fabricated design projects, gallery items, or images; additional
   design assets are not required.
 
 ## Social links, contact, and footer
 
 - [x] Link verified GitHub, LinkedIn, professional email, and resume
-  destinations; do not use the design URL placeholder as a link.
+  destinations; use recognizable icons for GitHub, LinkedIn, and email.
 - [x] Provide a direct `mailto:` email action using the resume-verified address.
+- [x] Refine the contact panel and contact typography; reduce both the section
+  heading and oversized “LET'S CONNECT.” heading.
 - [x] Remove the contact form; do not imply hosted or nonfunctional submission.
 - [x] Add the owner name, current-year copyright, social links, back-to-top
   action, and skills ticker to the footer.
@@ -191,8 +193,8 @@ and external project links are intentionally not required.
 - [x] Check responsive overflow at 320, 375, 620/621, 700/701, 850/851,
   1180/1181, 1440, and 1920 CSS pixels; none was detected.
 - [x] Confirm the resume PDF and portrait endpoints return HTTP 200 locally;
-  verify the contact uses the resume-backed `mailto:` address, with no form,
-  design-section link, or project external link.
+  verify the resume-backed `mailto:`, confirmed design URL, and absence of a
+  form or project external links.
 - [x] Re-run `npm run lint`, `npm run check`, and `npm run build`; all pass.
 - [x] Configure repository Pages to use the `workflow` build type and deploy
   through the official GitHub Pages Actions flow; run
@@ -202,6 +204,25 @@ and external project links are intentionally not required.
   live resume/portrait endpoints return HTTP 200.
 - [ ] LinkedIn could not be independently confirmed by automated HTTP check:
   the endpoint returned 999 (anti-bot response), which is inconclusive.
+
+## Visual refinement QA — 2026-12-26
+
+- [x] Verify the 1440px and 390px layouts, including the viewport frame and
+  contact panel; neither size introduces horizontal overflow.
+- [x] Confirm visible spacing after “Exploring,” separate hero descriptor
+  words, the “Developer” portrait chip, and removal of the old portrait
+  tagline.
+- [x] Confirm the owner-provided design URL is linked and no project-art
+  disclaimer or omitted-link copy appears in rendered page text.
+- [x] Verify contact heading scale, direct email link, GitHub/LinkedIn brand
+  icons, and their resume-backed destinations.
+- [x] Confirm the cosmic canvas changes between frames, dark-theme frame
+  animates, reduced motion disables that animation, and theme choice persists.
+- [x] Exercise project navigation and details; browser reports no page errors,
+  console errors, or failed requests.
+- [x] Re-run lint, TypeScript check, production build, and diff whitespace
+  checks successfully.
+- [ ] Publish these refinements and verify the new GitHub Pages deployment.
 
 ## Resume reconciliation notes
 

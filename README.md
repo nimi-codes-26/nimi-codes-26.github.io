@@ -2,8 +2,9 @@
 
 Personal portfolio for [nimi-codes-26.github.io](https://nimi-codes-26.github.io/),
 built with React, TypeScript, and Vite. The implementation uses Framer Motion,
-GSAP/ScrollTrigger, Lucide React, a lightweight Canvas background, and Tailwind
-CSS 4 alongside a semantic custom CSS design system.
+GSAP/ScrollTrigger, Lucide React, Font Awesome brand marks, a lightweight
+Canvas background, and Tailwind CSS 4 alongside a semantic custom CSS design
+system.
 
 ## Development
 
@@ -36,12 +37,11 @@ Available checks and builds:
 
 The resume is the source of truth for professional facts. The site uses the
 supplied portrait and links the real resume. Project graphics are original
-abstract CSS compositions, explicitly not product screenshots; individual
-project repository/demo links are intentionally omitted. Certifications use a
-typography-based list without preview or verification links. No additional
-project, design, or certificate assets are required. The design section shows
-a non-clickable placeholder until the actual external portfolio URL is
-confirmed.
+abstract CSS compositions; individual project repository/demo links are
+intentionally omitted. Certifications use a typography-based list without
+preview or verification links. No additional project, design, or certificate
+assets are required. The design section links to the owner-confirmed portfolio
+at https://nimishas-design-portfolio.vercel.app/.
 
 Contact uses a direct `mailto:` link to the resume-verified email address.
 There is no contact form or hosted submission service.

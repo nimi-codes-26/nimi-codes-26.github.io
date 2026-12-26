@@ -1,4 +1,5 @@
-import { designPortfolioPlaceholder } from '../../data/portfolio'
+import { ArrowUpRight } from 'lucide-react'
+import { designPortfolioUrl } from '../../data/portfolio'
 import SectionTitle from '../ui/SectionTitle'
 
 function DesignSection() {
@@ -25,15 +26,22 @@ function DesignSection() {
 					</h3>
 					<p className="design-description">
 						Design direction, visual identity, and UI/UX sit alongside my
-						software work. The external portfolio link will be added when you
-						confirm its URL.
+						software work. Explore the work in my design portfolio.
 					</p>
 				</div>
 				<div className="design-side">
-					<div className="design-link-placeholder">
-						<span className="micro-label">External portfolio URL</span>
-						<code>{designPortfolioPlaceholder}</code>
-					</div>
+					<a
+						className="design-portfolio-link"
+						href={designPortfolioUrl}
+						rel="noreferrer"
+						target="_blank"
+					>
+						<span>
+							<span className="micro-label">Design portfolio</span>
+							<strong>Explore the work</strong>
+						</span>
+						<ArrowUpRight aria-hidden="true" size={18} />
+					</a>
 				</div>
 			</div>
 		</section>

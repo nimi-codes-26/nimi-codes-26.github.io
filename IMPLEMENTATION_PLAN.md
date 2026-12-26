@@ -6,36 +6,16 @@ The resume is the source of truth for professional facts.
 
 ## Delivery status
 
-The responsive portfolio experience is implemented. TypeScript checking,
-Biome lint, and the Vite production build pass. The production build separates
-GSAP into a deferred chunk; no chunk-size warning is emitted. Browser smoke
-checks cover mobile layout, theme persistence, navigation, project selection,
-skill filtering, the supplied portrait, and responsive behavior. The latest
-owner decisions are implemented: projects and credentials use editorial/text
-presentations without optional media or external project links; the design URL
-is a non-clickable placeholder; contact is a direct email link, not a form.
-
-The complete portfolio was committed to `main` as `12feb53` and deployed
-through GitHub Pages Actions. Repository Pages now uses the `workflow`
-build type and reports `built`. The `Deploy to GitHub Pages` workflow run
-`51956855116` succeeded. The public URL loads the portfolio, and live checks
-returned HTTP 200 for both the resume PDF and portrait. No project
-screenshots, project links, design gallery assets, certificate previews, or
-hosted form are required. These are intentional content choices, not
-outstanding asset requests. The actual design portfolio URL remains an
-optional owner input to replace the visible placeholder.
-
-The independent production audit passed the local lint, type-check, and
-production build. Browser checks exercised all five case studies, the four
-skill filters, theme persistence, mobile navigation, keyboard skip navigation,
-reduced-motion behavior, image loading, and responsive widths from 320px to
-1920px. Light-theme text contrast was corrected and measured above 4.5:1 for
-the checked text and project labels. The public URL initially returned
-GitHub's 404 page; after owner authorization, the Pages source was changed to
-GitHub Actions and the successful workflow published the site. Screen-reader,
-cross-browser, and real-device motion profiling are still pending. The
-automated LinkedIn endpoint check returned HTTP 999, an inconclusive
-anti-bot response rather than evidence that the profile is broken.
+The baseline portfolio was deployed successfully to GitHub Pages at commit
+`432fd03`; the prior version and resume/portrait endpoints were verified live.
+The latest visual refinements are implemented and locally validated, but are
+not yet published. They implement the latest owner decisions: a
+neon-dark-navy viewport frame, richer cosmic styling, more refined timeline
+motion, a confirmed design-portfolio destination, clearer hero spacing and
+chip copy, no visible project-art disclaimers, and a polished contact section.
+Lint, type checking, production build, and focused browser checks pass. The
+latest changes will be reported as live only after a successful workflow and
+public-site verification.
 
 ## Completed milestones
 
@@ -65,13 +45,15 @@ anti-bot response rather than evidence that the profile is broken.
 
 - A custom editorial/cosmic design system includes distinct dark and light
   theme tokens, a persistent theme switcher, responsive navigation, active
-  section state, skip link, and scroll progress.
+  section state, skip link, scroll progress, and a restrained animated neon
+  frame around the dark-navy viewport.
 - A Canvas 2D star/orbit field is theme-aware, uses depth and pointer/scroll
   response, adds capped click-burst particles for fine pointers, limits
   rendering cost, pauses in hidden tabs, and becomes static for reduced-motion
-  preferences.
+  preferences. Layered navy/indigo ambient gradients deepen the cosmic field.
 - GSAP/ScrollTrigger powers directional section reveals, portrait parallax,
-  timeline progress, and magnetic controls. It is loaded as a separate chunk.
+  timeline progress, and magnetic controls. Timeline nodes add a restrained
+  pulse and cards lift on hover. GSAP is loaded as a separate chunk.
   Framer Motion powers interface and content transitions.
 - The custom cursor is limited to fine pointers and disabled for reduced motion.
   Touch devices retain native pointer behavior.
@@ -84,27 +66,29 @@ about, education, experience, five technical projects, skills, achievements
 and certifications, design portfolio, contact, and footer.
 
 - The hero uses the supplied portrait, verified identity, resume download, work
-  and contact calls to action, a non-blocking staggered descriptor reveal, and
-  a scroll cue.
+  and contact calls to action, a non-blocking staggered descriptor reveal,
+  spaced typewriter focus copy, and a scroll cue. The portrait chips read
+  “Applied AI/ML,” “Developer,” and “UI/UX Design.”
 - Project descriptions and technology lists are resume-backed. The carousel
-  has working controls and expandable details; its artwork is labelled as an
-  abstract diagram, not a product screenshot.
+  has working controls and expandable details with original abstract artwork;
+  no fabricated screenshot claims or visible omission disclaimers are shown.
 - Skills categories are interactive and avoid unverified proficiency scores.
 - Credentials use a typography-based list, with no preview or verification
   links. Achievements retain their resume-backed presentation.
-- The design section remains present with a clearly labelled, non-clickable
-  external portfolio URL placeholder. No gallery assets or invented design
-  work are included.
+- The design section links to the owner-confirmed
+  `https://nimishas-design-portfolio.vercel.app/`. No gallery assets or
+  invented design work are included.
 - Contact uses the resume-verified email address in a direct `mailto:` link.
-  There is no nonfunctional or hosted-form placeholder.
+  GitHub and LinkedIn use recognizable Font Awesome brand marks, and email
+  uses a Lucide icon; both contact headings and the direct-contact panel have
+  a more compact, refined treatment. There is no nonfunctional or hosted-form
+  placeholder.
 - The footer includes owner name, current-year copyright, social links,
   back-to-top, and a second skills ticker.
 
-## Remaining owner inputs and follow-up QA
+## Remaining follow-up QA
 
-1. Optionally provide the actual design portfolio URL to replace the visible
-   placeholder. This is not required to complete or audit the site.
-2. Complete the broader screen-reader/cross-browser audit and real-device
+1. Complete the broader screen-reader/cross-browser audit and real-device
    animation profiling; these were not covered by the deployment smoke test.
 
 ## Validation and limitations
@@ -115,9 +99,8 @@ and certifications, design portfolio, contact, and footer.
   across breakpoint-adjacent sizes, persisted theme selection, mobile menu
   open/close, project navigation, category filtering, timeline progress,
   reduced motion, image dimensions, resume download URL, direct email link,
-  non-clickable design URL placeholder, and absence of a contact form.
+  confirmed external design URL, and absence of a contact form.
 - A complete screen-reader/cross-browser audit and real-device animation
   profiling remain release checks.
 - The direct contact link depends on the visitor having a configured email
   application; no hosted submission service is used or implied.
-- Deployment is intentionally not performed without owner approval.

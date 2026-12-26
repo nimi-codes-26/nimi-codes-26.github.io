@@ -7,15 +7,11 @@ import SectionTitle from '../ui/SectionTitle'
 function ProjectArtwork({ project }: { project: Project }) {
 	return (
 		<div
-			aria-label={`Abstract system diagram for ${project.name}. It is not a product screenshot.`}
+			aria-label={`System concept visualization for ${project.name}`}
 			className="project-artwork"
 			data-accent={project.accent}
 			role="img"
 		>
-			<div className="project-artwork-label">
-				Resume based visual
-				<span>Not a product screenshot</span>
-			</div>
 			<div className="project-visual-core" aria-hidden="true">
 				{project.visualNodes.map((node, index) => (
 					<div className="visual-node" key={node}>
@@ -122,10 +118,6 @@ function ProjectsSection() {
 										{activeProject.description}
 									</p>
 								</details>
-								<p className="project-no-link">
-									Presented as a case study. Individual repository and demo
-									links are intentionally omitted.
-								</p>
 							</div>
 						</motion.article>
 					</AnimatePresence>
