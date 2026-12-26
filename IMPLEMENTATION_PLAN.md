@@ -15,20 +15,24 @@ owner decisions are implemented: projects and credentials use editorial/text
 presentations without optional media or external project links; the design URL
 is a non-clickable placeholder; contact is a direct email link, not a form.
 
-The site has not been pushed or deployed. No project screenshots, project
-links, design gallery assets, certificate previews, or hosted form are
-required. These are intentional content choices, not outstanding asset
-requests. The actual design portfolio URL remains an optional owner input to
-replace the visible placeholder.
+The complete portfolio was committed to `main` as `12feb53` and deployed
+through GitHub Pages Actions. Repository Pages now uses the `workflow`
+build type and reports `built`. The `Deploy to GitHub Pages` workflow run
+`51956855116` succeeded. The public URL loads the portfolio, and live checks
+returned HTTP 200 for both the resume PDF and portrait. No project
+screenshots, project links, design gallery assets, certificate previews, or
+hosted form are required. These are intentional content choices, not
+outstanding asset requests. The actual design portfolio URL remains an
+optional owner input to replace the visible placeholder.
 
 The independent production audit passed the local lint, type-check, and
 production build. Browser checks exercised all five case studies, the four
 skill filters, theme persistence, mobile navigation, keyboard skip navigation,
 reduced-motion behavior, image loading, and responsive widths from 320px to
 1920px. Light-theme text contrast was corrected and measured above 4.5:1 for
-the checked text and project labels. The public GitHub Pages URL currently
-shows GitHub's 404 page, so the site is not production-live. No push or deploy
-was performed; it remains gated on explicit owner approval. Screen-reader,
+the checked text and project labels. The public URL initially returned
+GitHub's 404 page; after owner authorization, the Pages source was changed to
+GitHub Actions and the successful workflow published the site. Screen-reader,
 cross-browser, and real-device motion profiling are still pending. The
 automated LinkedIn endpoint check returned HTTP 999, an inconclusive
 anti-bot response rather than evidence that the profile is broken.
@@ -96,14 +100,12 @@ and certifications, design portfolio, contact, and footer.
 - The footer includes owner name, current-year copyright, social links,
   back-to-top, and a second skills ticker.
 
-## Remaining owner inputs and release gates
+## Remaining owner inputs and follow-up QA
 
 1. Optionally provide the actual design portfolio URL to replace the visible
    placeholder. This is not required to complete or audit the site.
-2. Review public copy and confirm the supplied resume is approved for public
-   download before deployment.
-3. Configure GitHub Pages to use GitHub Actions and obtain explicit
-   authorization before pushing or deploying.
+2. Complete the broader screen-reader/cross-browser audit and real-device
+   animation profiling; these were not covered by the deployment smoke test.
 
 ## Validation and limitations
 

@@ -167,11 +167,10 @@ and external project links are intentionally not required.
 - [x] Smoke-test theme persistence, mobile menu, project selection, skill
   filtering, timeline progress, resume path, direct email link, reduced
   motion, hero copy, and page overflow across responsive breakpoints.
-- [ ] Complete screen-reader and keyboard audit, cross-browser testing, and
-  real-device animation/frame-time profiling.
-- [ ] Review all visible copy, supplied links, and the final production
-  deployment with the owner.
-- [ ] Obtain explicit authorization before pushing or deploying to GitHub Pages.
+- [ ] Complete the broader screen-reader and keyboard audit, cross-browser
+  testing, and real-device animation/frame-time profiling.
+- [x] Receive owner authorization, publish to `main`, and verify the final
+  production deployment.
 
 ## Independent production audit — 2026-12-26
 
@@ -195,9 +194,12 @@ and external project links are intentionally not required.
   verify the contact uses the resume-backed `mailto:` address, with no form,
   design-section link, or project external link.
 - [x] Re-run `npm run lint`, `npm run check`, and `npm run build`; all pass.
-- [ ] Public release is blocked: `https://nimi-codes-26.github.io/` currently
-  displays GitHub Pages 404. Publishing requires owner authorization; no
-  push or deployment was performed.
+- [x] Configure repository Pages to use the `workflow` build type and deploy
+  through the official GitHub Pages Actions flow; run
+  [51956855116](https://github.com/nimi-codes-26/nimi-codes-26.github.io/actions/runs/51956855116)
+  succeeded on `main` at commit `12feb53`.
+- [x] Verify `https://nimi-codes-26.github.io/` renders the portfolio and
+  live resume/portrait endpoints return HTTP 200.
 - [ ] LinkedIn could not be independently confirmed by automated HTTP check:
   the endpoint returned 999 (anti-bot response), which is inconclusive.
 
